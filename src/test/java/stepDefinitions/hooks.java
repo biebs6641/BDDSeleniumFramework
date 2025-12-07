@@ -1,34 +1,38 @@
 package stepDefinitions;
 
+import java.io.IOException;
+
+import org.openqa.selenium.WebDriver;
+
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
+import sharedUtils.ReportGenerator;
+import sharedUtils.TestContextSetup;
 
 public class hooks {
 
+	TestContextSetup i;
 	
-	@Before("@Admin")
-	public void setupDBAdmin() {
-		
-		System.out.println("______________________Admin user DB got initialized");
+	public hooks(TestContextSetup i) {this.i = i;
+		// TODO Auto-generated constructor stub
 	}
 	
-	@Before("@User")
-	public void setupDBuser() {
+	@After
+	public void TearDown() {
+		System.out.println("After called at end");
 		
-		System.out.println("______________________User DB got initialized");
-	}
-	
-	
-	@After("@Admin")
-	public void closeDBAdmin() {
 		
-		System.out.println("______________________Admin user DB got closed");
-	}
-	
-	@After("@User")
-	public void closeDBuser() {
 		
-		System.out.println("______________________User DB got closed");
+		
+		try {
+			i.baseTest.webdriverManager().quit();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		ReportGenerator.generateReport();
+		
 	}
 	
 	
