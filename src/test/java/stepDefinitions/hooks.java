@@ -1,34 +1,61 @@
 package stepDefinitions;
 
+import java.io.File;
+import java.io.IOException;
+
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
+
 import io.cucumber.java.After;
+import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
+import io.cucumber.java.Scenario;
+import sharedUtils.ReportGenerator;
+import sharedUtils.TestContextSetup;
 
 public class hooks {
 
+	TestContextSetup i;
 	
-	@Before("@Admin")
-	public void setupDBAdmin() {
-		
-		System.out.println("______________________Admin user DB got initialized");
+	public hooks(TestContextSetup i) {this.i = i;
+		// TODO Auto-generated constructor stub
 	}
 	
-	@Before("@User")
-	public void setupDBuser() {
+	@After
+	public void TearDown() {
+		System.out.println("After called at end");
 		
-		System.out.println("______________________User DB got initialized");
+		
+		
+		
+		try {
+			i.baseTest.webdriverManager().quit();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		ReportGenerator.generateReport();
+		
 	}
 	
-	
-	@After("@Admin")
-	public void closeDBAdmin() {
+	@AfterStep
+	public void afterStepmethod(Scenario scenario) throws WebDriverException, IOException {
 		
-		System.out.println("______________________Admin user DB got closed");
-	}
-	
-	@After("@User")
-	public void closeDBuser() {
 		
-		System.out.println("______________________User DB got closed");
+		if(scenario.isFailed()) {
+			
+			File sourcePath = ((TakesScreenshot)i.baseTest.webdriverManager()).getScreenshotAs(OutputType.FILE);
+			
+			byte[] fileContent = FileUtils.readFileToByteArray(sourcePath); 
+			
+			scenario.attach(fileContent, "image/png", "image");
+			
+		}
+		
 	}
 	
 	
