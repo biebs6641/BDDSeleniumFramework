@@ -8,9 +8,8 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(features = "src/test/resources/features",
 
-		glue = "stepDefinitions", monochrome = false, dryRun = false, plugin = {"pretty",
-			    "json:target/cucumber.json",
-			    "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"})
+		glue = "stepDefinitions", monochrome = false,dryRun = false, plugin = { "pretty", "json:target/cucumber.json",
+				"com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:" })
 
 public class TestNGtestRunner extends AbstractTestNGCucumberTests {
 
